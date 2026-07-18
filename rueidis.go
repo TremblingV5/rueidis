@@ -481,8 +481,9 @@ type AuthCredentialsContext struct {
 
 // AuthCredentials is the output of AuthCredentialsFn
 type AuthCredentials struct {
-	Username string
-	Password string
+	Username      string
+	Password      string
+	RefreshBefore time.Time
 }
 
 // NewClient uses ClientOption to initialize the Client for both a cluster client and a single client.
