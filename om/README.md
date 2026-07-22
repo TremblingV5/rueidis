@@ -102,7 +102,7 @@ The `redis:",ver"` tag on an `int64` field enables optimistic locking to prevent
 - If the version in Redis doesn't match the entity's version, `Save()` returns `ErrVersionMismatch`
 - On successful save, the version is automatically incremented
 
-If you don't need optimistic locking, you can omit the `redis:",ver"` field entirely:
+If you don't need optimistic locking, you can omit the `redis:",ver"` field entirely. This is called **verless mode** and is ideal for high-throughput scenarios such as Kafka consumers writing to Redis, where the overhead of version checking is unnecessary:
 
 ```golang
 type VerlessExample struct {
@@ -116,6 +116,8 @@ exp.Data = "value"
 repo.Save(ctx, exp) // succeeds without version checking
 repo.Save(ctx, exp) // succeeds again - no version conflict
 ```
+
+In verless mode, the underlying Lua script skips version validation entirely, which slightly improves write performance.
 
 ### Object Mapping Limitation
 
